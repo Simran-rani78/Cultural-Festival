@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibrant Culture Fest - Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <div class="logo-img">
+                    <img src="logo.svg" alt="Vibrant Culture Fest Logo" width="50" height="50">
+                </div>
+                <div class="logo-text">
+                    <h1>Vibrant Culture Fest</h1>
+                    <p>Celebrating World Heritage</p>
+                </div>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="events.html" class="active">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="video.html">Video</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main style="padding-top: 80px;">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Festival Schedule</h2>
+                <div class="events-filter">
+                    <button class="filter-btn active" data-filter="all">All Events</button>
+                    <button class="filter-btn" data-filter="music">Music</button>
+                    <button class="filter-btn" data-filter="dance">Dance</button>
+                    <button class="filter-btn" data-filter="food">Food</button>
+                </div>
+                <div class="events-container">
+                    <div class="event-card" data-category="music">
+                        <div class="event-img-wrapper">
+                            <span class="event-category">Music</span>
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80"
+                                alt="World music concert" class="event-img">
+                        </div>
+                        <div class="event-content">
+                            <h3>World Music Concert</h3>
+                            <div class="event-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>March 8, 2026 | 7:00 PM</span>
+                            </div>
+                            <p>Experience a night of global rhythms featuring traditional and contemporary musicians
+                                from Africa, Asia, Europe, and the Americas.</p>
+                            <a href="register.html" class="btn">Register</a>
+                        </div>
+                    </div>
+                    <div class="event-card" data-category="dance">
+                        <div class="event-img-wrapper">
+                            <span class="event-category">Dance</span>
+                            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80"
+                                alt="Traditional dance performance" class="event-img">
+                        </div>
+                        <div class="event-content">
+                            <h3>Traditional Dance Showcase</h3>
+                            <div class="event-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>May 20, 2026 | 3:00 PM</span>
+                            </div>
+                            <p>Witness breathtaking performances by dance troupes showcasing traditional dances from
+                                India, Mexico, Ireland, West Africa, and more.</p>
+                            <a href="register.html" class="btn">Register</a>
+                        </div>
+                    </div>
+                    <div class="event-card" data-category="food">
+                        <div class="event-img-wrapper">
+                            <span class="event-category">Food</span>
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80"
+                                alt="International food fair" class="event-img">
+                        </div>
+                        <div class="event-content">
+                            <h3>International Food Fair</h3>
+                            <div class="event-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>March 14-16, 2026 | All Day</span>
+                            </div>
+                            <p>Taste your way around the world with authentic cuisine from over 20 countries. Cooking
+                                demonstrations and workshops included.</p>
+                            <a href="register.html" class="btn">Register</a>
+                        </div>
+                    </div>
+                    <div class="event-card" data-category="music">
+                        <div class="event-img-wrapper">
+                            <span class="event-category">Music</span>
+                            <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                                alt="Jazz fusion" class="event-img">
+                        </div>
+                        <div class="event-content">
+                            <h3>Global Jazz Fusion</h3>
+                            <div class="event-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>February 28, 2026 | 8:30 PM</span>
+                            </div>
+                            <p>A unique blend of classic jazz with traditional instruments from around the world. A
+                                musical journey you won't forget.</p>
+                            <a href="register.html" class="btn">Register</a>
+                        </div>
+                    </div>
+                    <div class="event-card" data-category="dance">
+                        <div class="event-img-wrapper">
+                            <span class="event-category">Dance</span>
+                            <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                                alt="Salsa workshop" class="event-img">
+                        </div>
+                        <div class="event-content">
+                            <h3>Salsa Workshop</h3>
+                            <div class="event-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>April 15, 2026 | 1:00 PM</span>
+                            </div>
+                            <p>Put on your dancing shoes! Learn the basics of Salsa from professional instructors. Open
+                                to all skill levels.</p>
+                            <a href="register.html" class="btn">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Vibrant Culture Fest</h3>
+                    <p>Celebrating cultural diversity and heritage since 2021. Join us for an unforgettable experience
+                        of global traditions, arts, and cuisine.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About the Festival</a></li>
+                        <li><a href="events.html">Events Schedule</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <p>123 Cultural Avenue<br>Jalandhar, Punjab 144001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <p>info@vibrantculturefest.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Vibrant Culture Fest. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
