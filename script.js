@@ -1,151 +1,127 @@
+
 document.addEventListener('DOMContentLoaded', () => {
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    const spans = document.querySelectorAll('.hamburger span');
 
-    if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+    const copyrightPara = document.querySelector('.copyright p');
+    if (copyrightPara) {
+        const d = new Date();
+        const day = d.getDate();
+        const year = d.getFullYear();
+        const monthIndex = d.getMonth();
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const monthName = months[monthIndex];
 
-            if (navLinks.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-            } else {
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            }
-        });
-
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            });
-        });
+        copyrightPara.innerHTML += "<br>Date: " + day + " | Month: " + monthName + " | Year: " + year;
     }
 
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        if (link.getAttribute('href') === currentPage) {
-            link.classList.add('active');
+    const bgButton = document.createElement('button');
+    bgButton.innerText = 'Change Background';
+    bgButton.style.position = 'fixed';
+    bgButton.style.bottom = '20px';
+    bgButton.style.right = '20px';
+    bgButton.style.padding = '10px';
+    bgButton.style.backgroundColor = 'red';
+    bgButton.style.color = 'light-red';
+    bgButton.style.border = 'none';
+    bgButton.style.cursor = 'pointer';
+
+    document.body.appendChild(bgButton);
+
+    bgButton.addEventListener('click', () => {
+        if (document.body.style.backgroundColor === 'white') {
+            document.body.style.backgroundColor = 'lightgray';
+            document.body.style.color = 'black';
+        } else {
+            document.body.style.backgroundColor = 'white';
+            document.body.style.color = '#333';
         }
     });
 
     const form = document.getElementById('registrationForm');
-    const successMsg = document.getElementById('formSuccess');
 
     if (form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            let isValid = true;
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const eventInput = document.getElementById('event');
 
-            function validateField(id, condition) {
-                const input = document.getElementById(id);
-                const error = document.getElementById(id + 'Error');
-                if (input) {
-                    if (condition(input.value.trim())) {
-                        if (error) error.style.display = 'none';
-                    } else {
-                        if (error) error.style.display = 'block';
-                        isValid = false;
-                    }
-                }
+        function showError(input, msg) {
+            const err = document.getElementById(input.id + 'Error');
+            if (err) {
+                err.innerText = msg;
+                err.style.display = 'block';
             }
+        }
 
-            validateField('name', val => val !== '');
-            validateField('email', val => val.includes('@') && val.includes('.'));
-            validateField('phone', val => val.length === 10 && !isNaN(val));
-            validateField('event', val => val !== '');
-
-            if (isValid && successMsg) {
-                successMsg.style.display = 'block';
-                form.reset();
-                successMsg.scrollIntoView({ behavior: 'smooth' });
-
-                setTimeout(() => {
-                    successMsg.style.display = 'none';
-                }, 5000);
+        function clearError(input) {
+            const err = document.getElementById(input.id + 'Error');
+            if (err) {
+                err.style.display = 'none';
             }
-        });
-    }
+        }
 
-    const galleryItems = document.querySelectorAll('.gallery-item');
-
-    if (galleryItems.length > 0) {
-        const lightbox = document.createElement('div');
-        lightbox.className = 'lightbox';
-        lightbox.innerHTML = `
-            <span class="lightbox-close">&times;</span>
-            <img class="lightbox-img" src="">
-        `;
-        document.body.appendChild(lightbox);
-
-        const lightboxImg = lightbox.querySelector('.lightbox-img');
-        const closeBtn = lightbox.querySelector('.lightbox-close');
-
-        galleryItems.forEach(item => {
-            item.addEventListener('click', () => {
-                const img = item.querySelector('img');
-                if (img) {
-                    lightboxImg.src = img.src;
-                    lightbox.classList.add('active');
-                }
-            });
-        });
-
-        closeBtn.addEventListener('click', () => {
-            lightbox.classList.remove('active');
-        });
-
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                lightbox.classList.remove('active');
-            }
-        });
-    }
-
-    const filters = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.event-card');
-
-    if (filters.length > 0) {
-        filters.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filters.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filterValue = btn.getAttribute('data-filter');
-
-                cards.forEach(card => {
-                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-    }
-
-    const header = document.querySelector('header');
-    if (header) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
-                header.style.padding = '0.5rem 0';
+        nameInput.addEventListener('change', function () {
+            if (this.value.trim() === '') {
+                showError(this, 'Name required');
             } else {
-                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
-                header.style.padding = '1rem 0';
+                clearError(this);
+            }
+        });
+
+        emailInput.addEventListener('change', function () {
+            if (!this.value.includes('@')) {
+                showError(this, 'Invalid email');
+            } else {
+                clearError(this);
+            }
+        });
+
+        phoneInput.addEventListener('change', function () {
+            if (this.value.length !== 10) {
+                showError(this, 'Invalid phone');
+            } else {
+                clearError(this);
+            }
+        });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            let valid = true;
+
+            if (nameInput.value === '') {
+                showError(nameInput, 'Name required');
+                valid = false;
+            }
+
+            if (!emailInput.value.includes('@')) {
+                showError(emailInput, 'Invalid email');
+                valid = false;
+            }
+
+            if (phoneInput.value.length !== 10) {
+                showError(phoneInput, 'Invalid phone');
+                valid = false;
+            }
+
+            if (eventInput.value === '') {
+                showError(eventInput, 'Select event');
+                valid = false;
+            }
+
+            if (valid) {
+                alert('Success');
+                form.reset();
+                [nameInput, emailInput, phoneInput, eventInput].forEach(clearError);
             }
         });
     }
 
-    const yearElement = document.querySelector('.copyright p');
-    if (yearElement) {
-        yearElement.innerHTML = `&copy; ${new Date().getFullYear()} Vibrant Culture Fest. All rights reserved.`;
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
     }
+
 });
